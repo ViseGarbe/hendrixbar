@@ -10,123 +10,80 @@
 			content="Eventi, serate e appuntamenti di Hendrix Bar a Padova."
 		/>
 		<title>Eventi — Hendrix Bar Padova</title>
-	</head>
-	<body>
+	    <script>
+      try {
+        const ice = JSON.parse(sessionStorage.getItem("hendrix-ice-navigation"));
+        sessionStorage.removeItem("hendrix-ice-navigation");
+        if (ice && ice.href === location.href && Date.now() - ice.time < 15000 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          document.documentElement.classList.add("ice-arriving");
+          setTimeout(() => document.documentElement.classList.remove("ice-arriving"), 3000);
+        }
+      } catch {}
+    </script>
+    <style>html.ice-arriving::after { content: ""; position: fixed; inset: 0; z-index: 1001; background: #101820 url("img/polar-bear-reference.png") center / 100px auto no-repeat; }</style>
+  </head>
+	<body class="events-page">
 		<div class="grain"></div>
 		<header class="topbar innerbar">
 			<a class="brand" href="index.html" aria-label="Hendrix Bar, torna all'inizio"
 				><img src="img/polar-bear-reference.png" alt="" />
 				<span>HENDRIX BAR</span></a
-			><button class="menu-toggle" aria-label="Apri menu" aria-expanded="false">
+			><button class="menu-toggle" aria-controls="nav" aria-label="Apri menu" aria-expanded="false">
 				<span></span><span></span><span></span>
 			</button>
-			<nav id="nav">
-				<a href="storia.html">La nostra storia</a><a href="menu.html">Menu</a
-				><a href="eventi.html">Eventi</a>
-			</nav>
+			<nav id="nav" aria-label="Navigazione principale">
+        <a href="menu.html">Menu</a>
+        <a href="eventi.html">Eventi</a>
+        <a href="storia.html">La nostra storia</a>
+      </nav>
 			<a
 				class="nav-cta"
 				href="https://www.google.com/maps/search/?api=1&query=Hendrix+Bar+Piazza+dei+Signori+38+Padova"
 				target="_blank"
 				rel="noopener"
-				>Vieni a trovarci <span class="arrow-icon arrow-up-right" aria-hidden="true">↗︎</span></a
+				>Vieni a trovarci</a
 			>
 		</header>
-		<main>
-			<section class="page-hero events-hero" id="top">
-				<div class="page-hero-bg"></div>
-				<div class="page-hero-content">
-					<span class="eyebrow light">WHAT'S ON · HENDRIX</span>
-					<h1>La serata<br />inizia <em>qui.</em></h1>
-					<p>
-						Musica, appuntamenti e occasioni per stare insieme. Scopri cosa
-						succede da Hendrix.
-					</p>
-				</div>
-				<div class="page-number">EVENTI</div>
-			</section>
-			<section class="events-intro section-pad reveal">
-				<div class="section-index">WHAT'S ON / PROSSIMAMENTE</div>
-				<div class="event-heading">
-					<div>
-						<span class="eyebrow">NON UNA SERATA QUALUNQUE</span>
-						<h2>Ci vediamo<br /><em>al prossimo.</em></h2>
-					</div>
-					<p>
-						Una pagina viva, pensata per essere aggiornata facilmente con i
-						prossimi appuntamenti del locale e collegata alla comunicazione
-						Instagram.
-					</p>
-				</div>
-			</section>
-			<section class="events-list section-pad">
-				<article class="event-card featured reveal">
-					<div class="event-image event-one"></div>
-					<div class="event-info">
-						<div class="event-date">
-							<strong>—</strong><span>PROSSIMO<br />EVENTO</span>
-						</div>
-						<div>
-							<span class="eyebrow">HENDRIX NIGHT</span>
-							<h3>Il prossimo evento<br /><em>potrebbe essere qui.</em></h3>
-							<p>
-								Inserisci titolo, data, orario, DJ/artista o format e una breve
-								descrizione. La card principale è pensata per l'appuntamento da
-								mettere maggiormente in evidenza.
-							</p>
-							<a
-								href="https://www.instagram.com/hendrixbarpd/"
-								target="_blank"
-								rel="noopener"
-								class="underline-link"
-								>Aggiornamenti su Instagram <span class="arrow-icon arrow-up-right" aria-hidden="true">↗︎</span></a
-							>
-						</div>
-					</div>
-				</article>
-				<div class="event-grid">
-					<article class="event-small reveal">
-						<div class="event-image event-two"></div>
-						<div class="event-small-copy">
-							<span>DATA / ORARIO</span>
-							<h3>DJ Set / Special Night</h3>
-							<p>
-								Una descrizione breve dell'appuntamento e dell'atmosfera della
-								serata.
-							</p>
-							<a href="#">Scopri di più <span class="arrow-icon arrow-up-right" aria-hidden="true">↗︎</span></a>
-						</div>
-					</article>
-					<article class="event-small reveal">
-						<div class="event-image event-three"></div>
-						<div class="event-small-copy">
-							<span>DATA / ORARIO</span>
-							<h3>Aperitivo in Piazza</h3>
-							<p>
-								Il format perfetto per raccontare un appuntamento ricorrente o
-								stagionale.
-							</p>
-							<a href="#">Scopri di più <span class="arrow-icon arrow-up-right" aria-hidden="true">↗︎</span></a>
-						</div>
-					</article>
-				</div>
-			</section>
-			<section class="event-philosophy">
-				<div class="reveal">
-					<span>NOT JUST AN EVENT</span>
-					<h2>
-						La musica cambia.<br />Le persone cambiano.<br /><em
-							>La voglia di esserci no.</em
-						>
-					</h2>
-				</div>
-			</section>
-			<section class="event-follow section-pad reveal">
-				<span class="eyebrow">RESTIAMO IN CONTATTO</span>
-				<h2>Il modo più veloce<br />per sapere <em>cosa succede.</em></h2>
-				<p>Eventi last minute, nuove serate e aggiornamenti dal locale.</p>
-			</section>
-		</main>
+        <main>
+          <section class="events-stage" id="top">
+            <div class="events-stage-photo" aria-hidden="true"></div>
+            <span class="events-outline" aria-hidden="true">AFTER HOURS</span>
+            <div class="events-stage-copy">
+              <span class="eyebrow">HENDRIX BAR / PADOVA</span>
+              <h1>Fuori il mondo.<br /><span>Dentro</span> <em>la serata.</em></h1>
+              <div class="events-stage-bottom">
+                <p>Un drink, la musica giusta.<br />Il resto succede.</p>
+                <a class="button button-light" href="#whats-on">Entra nel mood</a>
+              </div>
+            </div>
+            <span class="events-stage-tag">GOOD PEOPLE.<br /><strong>GREAT<br />NIGHTS.</strong><span aria-hidden="true">✳</span></span>
+          </section>
+          <div class="events-ribbon" aria-label="Drink, musica e incontri a Padova"><span>DRINK.</span><span aria-hidden="true">✳</span><span>MUSIC.</span><span aria-hidden="true">✳</span><span>PEOPLE.</span><span aria-hidden="true">✳</span><span>REPEAT.</span></div>
+          <section class="events-program section-pad" id="whats-on">
+            <div class="events-program-heading reveal">
+              <div><span class="eyebrow">IL TUO PROSSIMO “CI SEI?”</span><h2>Stay <em>in the loop.</em></h2></div>
+              <p>Le prossime date? Su Instagram.<br />Segui il locale e scegli la tua serata.</p>
+            </div>
+            <article class="night-poster reveal">
+              <div class="night-poster-photo" role="img" aria-label="Atmosfera serale al bar"><span class="poster-stamp" aria-hidden="true">MEET ME<br /><em>at Hendrix.</em></span></div>
+              <div class="night-poster-copy">
+                <span class="poster-label">WHAT'S ON / HENDRIX</span>
+                <h3>Il prossimo<br />giro si<br /><em>decide qui.</em></h3>
+                <div class="poster-bottom"><p>Serate, appuntamenti e novità dal locale. Trovi date e programma sul profilo ufficiale.</p>
+                <a class="button button-light" href="https://www.instagram.com/hendrixbarpd/" target="_blank" rel="noopener">Scopri @hendrixbarpd</a></div>
+              </div>
+            </article>
+            <div class="night-moods">
+              <article class="night-mood reveal"><img src="img/event-dj.jpg" alt="Console e atmosfera musicale" loading="lazy" /><div><span>IL SUONO DELLA SERATA</span><h3>Alza il <em>volume.</em></h3></div></article>
+              <article class="night-mood reveal"><img src="img/event-aperitivo.jpg" alt="Drink e atmosfera da aperitivo" loading="lazy" /><div><span>IL PRIMO BRINDISI</span><h3>Abbassa il <em>ritmo.</em></h3></div></article>
+            </div>
+            <p class="events-program-note">Le immagini raccontano l'atmosfera. Per gli appuntamenti in programma, consulta gli aggiornamenti del locale.</p>
+          </section>
+          <section class="events-outro section-pad">
+            <div class="reveal"><span class="eyebrow">DAL FEED ALLA PIAZZA</span><h2>Meno scroll.<br /><em>Più “ci vediamo lì”.</em></h2><a class="button button-dark" href="index.html#contatti">Ci vediamo da Hendrix</a></div>
+            <span class="events-outro-symbol" aria-hidden="true">✳</span>
+          </section>
+        </main>
 		<footer>
 			<div class="footer-main">
 				<a href="index.html" class="footer-logo" aria-label="Hendrix Bar, torna all'inizio">

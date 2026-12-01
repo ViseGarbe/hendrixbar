@@ -10,10 +10,21 @@
 		/>
 		<title>Privacy e cookie — Hendrix Bar Padova</title>
 		<link rel="stylesheet" href="css/style.css" />
-	</head>
+	    <script>
+      try {
+        const ice = JSON.parse(sessionStorage.getItem("hendrix-ice-navigation"));
+        sessionStorage.removeItem("hendrix-ice-navigation");
+        if (ice && ice.href === location.href && Date.now() - ice.time < 15000 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          document.documentElement.classList.add("ice-arriving");
+          setTimeout(() => document.documentElement.classList.remove("ice-arriving"), 3000);
+        }
+      } catch {}
+    </script>
+    <style>html.ice-arriving::after { content: ""; position: fixed; inset: 0; z-index: 1001; background: #101820 url("img/polar-bear-reference.png") center / 100px auto no-repeat; }</style>
+  </head>
 	<body>
 		<div class="grain"></div>
-		<header class="topbar innerbar" id="top">
+		<header class="topbar innerbar">
 			<a class="brand" href="index.html" aria-label="Hendrix Bar, torna all’inizio">
 				<img src="img/polar-bear-reference.png" alt="" />
 				<span>HENDRIX BAR</span>
@@ -21,7 +32,7 @@
 			<a class="nav-cta" href="index.html">Torna al sito</a>
 		</header>
 		<main class="legal-page">
-			<section class="page-hero legal-hero">
+			<section class="page-hero legal-hero" id="top">
 				<div class="page-hero-content">
 					<span class="eyebrow light">INFORMAZIONI</span>
 					<h1>Privacy<br /><em>e cookie.</em></h1>
@@ -68,5 +79,6 @@
 				<span>Informazioni legali del gestore in aggiornamento</span>
 			</div>
 		</footer>
+	<script src="js/script.js"></script>
 	</body>
 </html>

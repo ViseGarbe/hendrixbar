@@ -10,8 +10,19 @@
       content="La storia di Hendrix Bar, nel cuore di Piazza dei Signori a Padova."
     />
     <title>La nostra storia — Hendrix Bar Padova</title>
+      <script>
+      try {
+        const ice = JSON.parse(sessionStorage.getItem("hendrix-ice-navigation"));
+        sessionStorage.removeItem("hendrix-ice-navigation");
+        if (ice && ice.href === location.href && Date.now() - ice.time < 15000 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          document.documentElement.classList.add("ice-arriving");
+          setTimeout(() => document.documentElement.classList.remove("ice-arriving"), 3000);
+        }
+      } catch {}
+    </script>
+    <style>html.ice-arriving::after { content: ""; position: fixed; inset: 0; z-index: 1001; background: #101820 url("img/polar-bear-reference.png") center / 100px auto no-repeat; }</style>
   </head>
-  <body>
+  <body class="story-page">
     <div class="grain"></div>
     <header class="topbar innerbar">
       <a
@@ -20,124 +31,70 @@
         aria-label="Hendrix Bar, torna all'inizio"
         ><img src="img/polar-bear-reference.png" alt="" />
         <span>HENDRIX BAR</span></a
-      ><button class="menu-toggle" aria-label="Apri menu" aria-expanded="false">
+      ><button class="menu-toggle" aria-controls="nav" aria-label="Apri menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
-      <nav id="nav">
-        <a href="storia.html">La nostra storia</a><a href="menu.html">Menu</a
-        ><a href="eventi.html">Eventi</a>
+      <nav id="nav" aria-label="Navigazione principale">
+        <a href="menu.html">Menu</a>
+        <a href="eventi.html">Eventi</a>
+        <a href="storia.html">La nostra storia</a>
       </nav>
       <a
         class="nav-cta"
         href="https://www.google.com/maps/search/?api=1&query=Hendrix+Bar+Piazza+dei+Signori+38+Padova"
         target="_blank"
         rel="noopener"
-        >Vieni a trovarci <span class="arrow-icon arrow-up-right" aria-hidden="true">↗︎</span></a
+        >Vieni a trovarci</a
       >
     </header>
     <main>
-      <section class="page-hero story-hero" id="top">
-        <div class="page-hero-bg"></div>
-        <div class="page-hero-content">
-          <span class="eyebrow light">QUESTO È HENDRIX</span>
-          <h1>Un bar.<br />Una <em>storia.</em></h1>
-          <p>
-            Non volevamo soltanto un posto dove bere qualcosa. Volevamo creare
-            un posto in cui avere voglia di tornare.
-          </p>
+      <section class="story-escape" id="top">
+        <div class="story-escape-copy">
+          <span class="eyebrow">HENDRIX / UN POSTO DA VIVERE</span>
+          <h1><em>Altrove.</em><br />Nel cuore<br />di Padova.</h1>
+          <p>Esci dal solito giro.<br />Entra nel nostro mondo.</p>
+          <a class="story-explore" href="#il-nostro-mondo">SCOPRI COSA CI RENDE HENDRIX <span aria-hidden="true">↓</span></a>
         </div>
-        <div class="page-number">LA NOSTRA STORIA</div>
-      </section>
-      <section class="story-opening section-pad reveal">
-        <div class="section-index">DA DOVE TUTTO COMINCIA</div>
-        <div class="story-big">
-          <span class="eyebrow">PIAZZA DEI SIGNORI · PADOVA</span>
-          <h2>Prima del drink,<br />vengono le <em>persone.</em></h2>
-          <div>
-            <p class="lead">
-              Ogni locale può servire un cocktail. Quello che volevamo costruire
-              era qualcosa di diverso: un'atmosfera riconoscibile, fatta di
-              persone, musica, incontri e serate che prendono una piega tutta
-              loro.
-            </p>
-            <p>
-              Questa pagina è stata pensata per ospitare la vera storia di
-              Hendrix e del suo titolare. Il racconto definitivo potrà partire
-              dall'inizio: perché è nato il locale, perché questo nome, cosa è
-              cambiato negli anni e cosa significa oggi essere qui, nel cuore di
-              Padova.
-            </p>
-          </div>
+        <div class="story-escape-visual">
+          <img src="img/story-hero.jpg" alt="L'atmosfera del bar, tra luci e dettagli" fetchpriority="high" />
+          <span class="story-travel-stamp">DESTINAZIONE<br /><strong>HENDRIX</strong><span>PADOVA · ITALIA</span></span>
+          <span class="story-photo-label">UN PICCOLO CAMBIO DI PROSPETTIVA.</span>
         </div>
       </section>
-      <section class="story-photo-break">
-        <div>
-          <span>HENDRIX / PADOVA</span>
-          <h2>
-            “Non volevamo riempire un locale.<br /><em
-              >Volevamo dargli un'anima.</em
-            >”
-          </h2>
+      <section class="story-world section-pad" id="il-nostro-mondo">
+        <div class="story-world-heading reveal"><span class="eyebrow">IL NOSTRO MONDO / 01</span><h2>Non serve andare lontano<br />per sentirsi <em>altrove.</em></h2><p>Una piazza, un bancone, storie che si incrociano.<br />Hendrix è il piacere di fermarsi. E restare un altro po'.</p></div>
+        <div class="story-scrapbook reveal">
+          <figure class="story-snapshot"><img src="img/story-manifesto-room.jpg" alt="Luci e atmosfera negli interni del bar" loading="lazy" /><figcaption>01 / IL POSTO GIUSTO</figcaption></figure>
+          <div class="story-side-note"><span aria-hidden="true">✳</span><p>Vieni per un drink.<br /><em>Resta per tutto il resto.</em></p><span class="eyebrow">THE HENDRIX FEELING</span></div>
+          <figure class="story-snapshot story-snapshot-drink"><img src="img/drink-feature.jpg" alt="Un cocktail con ghiaccio, pronto per il brindisi" loading="lazy" /><figcaption>02 / IL TUO MOMENTO</figcaption></figure>
         </div>
       </section>
-      <section class="timeline section-pad">
-        <div class="section-index">LA STORIA / DA RACCONTARE</div>
-        <article class="timeline-row reveal">
-          <div>
-            <span class="eyebrow">L'INIZIO</span>
-            <h3>L'idea</h3>
-          </div>
-          <p>
-            Qui raccontiamo il momento in cui nasce l'idea di Hendrix: il
-            progetto, la visione del titolare e cosa mancava secondo lui nel
-            modo di vivere l'aperitivo e la sera a Padova.
-          </p>
-        </article>
-        <article class="timeline-row reveal">
-          <div>
-            <span class="eyebrow">IL POSTO</span>
-            <h3>La piazza</h3>
-          </div>
-          <p>
-            Piazza dei Signori non è semplicemente l'indirizzo. È parte
-            dell'esperienza: il centro storico, il movimento della città, gli
-            incontri e quella sensazione di essere nel posto giusto al momento
-            giusto.
-          </p>
-        </article>
-        <article class="timeline-row reveal">
-          <div>
-            <span class="eyebrow">L'IDENTITÀ</span>
-            <h3>Diventare Hendrix</h3>
-          </div>
-          <p>
-            Qui possiamo raccontare come il locale ha trovato la propria
-            identità: il rapporto con i clienti, la musica, la proposta al
-            bancone, gli eventi e quei dettagli che negli anni sono diventati
-            “Hendrix”.
-          </p>
-        </article>
-        <article class="timeline-row reveal">
-          <div>
-            <span class="eyebrow">OGGI</span>
-            <h3>La storia continua</h3>
-          </div>
-          <p>
-            Hendrix oggi è soprattutto ciò che succede ogni giorno dentro e
-            fuori dal locale. La storia non finisce in questa pagina: continua
-            con chi si siede al tavolo.
-          </p>
-        </article>
+      <section class="journal-spread section-pad">
+        <div class="journal-page-heading"><span class="eyebrow">DIARIO HENDRIX / APPUNTI DAL BANCO</span><span>03 — 05</span></div>
+        <div class="journal-photo-spread">
+          <figure class="journal-photo reveal">
+            <span class="journal-tape" aria-hidden="true"></span>
+            <img src="img/story-manifesto.jpg" alt="Un cocktail versato al bancone" loading="lazy" />
+            <figcaption><span>03 / CAMBIA RITMO. NON INDIRIZZO.</span><span>PADOVA, IT</span></figcaption>
+          </figure>
+          <div class="journal-margin-note reveal"><span class="journal-note-label">DA RICORDARE</span><h2>La città fuori.<br /><em>Il tuo mondo<br />dentro.</em></h2><p>Certi posti non sono una tappa.<br />Sono il motivo per cui ti fermi.</p><span class="journal-signature">Ci vediamo all'Hendrix.</span></div>
+        </div>
+        <div class="journal-notes-heading"><span class="eyebrow">COSE DA PORTARE CON SÉ</span><span class="journal-handwriting">Tre appunti, nessuna fretta.</span></div>
+        <div class="journal-notes">
+          <article class="journal-note reveal"><span class="journal-note-tab">IL LUOGO</span><span class="journal-note-number">01.</span><h3>La <em>piazza.</em></h3><p>Il ritmo di Padova. Gli incontri che non avevi previsto.</p><span class="journal-note-foot">PIAZZA DEI SIGNORI, 38</span></article>
+          <article class="journal-note reveal"><span class="journal-note-tab">IL MOMENTO</span><span class="journal-note-number">02.</span><h3>Il <em>rituale.</em></h3><p>Un bicchiere, due chiacchiere. Il tempo torna tuo.</p><span class="journal-note-foot">DA SEGNARE SUL DIARIO</span></article>
+          <article class="journal-note reveal"><span class="journal-note-tab">IL RICORDO</span><span class="journal-note-number">03.</span><h3>Le <em>persone.</em></h3><p>Le serate passano. Le storie belle restano.</p><span class="journal-note-foot">IL SOUVENIR MIGLIORE</span></article>
+        </div>
       </section>
-      <section class="story-manifesto">
-        <div class="manifesto-photo"></div>
-        <div class="manifesto-copy reveal">
-          <span class="eyebrow">IL NOSTRO MODO DI VEDERLA</span>
-          <h2>Stay for<br /><em>the story.</em></h2>
-          <p>Il drink apre la serata. Le persone fanno tutto il resto.</p>
-          <a href="eventi.html" class="underline-link"
-            >Scopri cosa succede da Hendrix <span class="arrow-icon arrow-up-right" aria-hidden="true">↗︎</span></a
-          >
+      <section class="journal-postcard-section section-pad">
+        <span class="journal-handwriting postcard-preface">Una cartolina, prima di andare.</span>
+        <div class="journal-postcard">
+          <figure class="postcard-front"><img src="img/editorial-bar.jpg" alt="Il bancone del bar" loading="lazy" /><figcaption>Saluti da <em>Hendrix.</em></figcaption></figure>
+          <div class="postcard-back">
+            <div class="postcard-mail"><span>DA: HENDRIX, PADOVA<br />A: CHI HA VOGLIA DI RESTARE</span><span class="postcard-stamp" aria-hidden="true"><img src="img/polar-bear-reference.png" alt="" /><span>HENDRIX / IT</span></span></div>
+            <div class="postcard-message reveal"><span class="eyebrow">IL PROSSIMO CAPITOLO?</span><h2>Ci metti<br /><em>la tua storia.</em></h2><p>Il posto c'è.<br />Manca solo il tuo prossimo brindisi.</p><a class="button button-dark" href="index.html#contatti">Ci vediamo in piazza</a></div>
+            <span class="postcard-signature">Con un brindisi, Hendrix.</span>
+          </div>
         </div>
       </section>
     </main>

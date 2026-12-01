@@ -10,8 +10,19 @@
       content="Il menu di Hendrix Bar: cocktail, gin, aperitivi e proposte analcoliche nel cuore di Padova."
     />
     <title>Menu — Hendrix Bar Padova</title>
+      <script>
+      try {
+        const ice = JSON.parse(sessionStorage.getItem("hendrix-ice-navigation"));
+        sessionStorage.removeItem("hendrix-ice-navigation");
+        if (ice && ice.href === location.href && Date.now() - ice.time < 15000 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          document.documentElement.classList.add("ice-arriving");
+          setTimeout(() => document.documentElement.classList.remove("ice-arriving"), 3000);
+        }
+      } catch {}
+    </script>
+    <style>html.ice-arriving::after { content: ""; position: fixed; inset: 0; z-index: 1001; background: #101820 url("img/polar-bear-reference.png") center / 100px auto no-repeat; }</style>
   </head>
-  <body>
+  <body class="menu-page">
     <div class="grain"></div>
     <header class="topbar innerbar">
       <a
@@ -20,34 +31,30 @@
         aria-label="Hendrix Bar, torna all'inizio"
         ><img src="img/polar-bear-reference.png" alt="" />
         <span>HENDRIX BAR</span></a
-      ><button class="menu-toggle" aria-label="Apri menu" aria-expanded="false">
+      ><button class="menu-toggle" aria-controls="nav" aria-label="Apri menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
-      <nav id="nav">
-        <a href="storia.html">La nostra storia</a><a href="menu.html">Menu</a
-        ><a href="eventi.html">Eventi</a>
+      <nav id="nav" aria-label="Navigazione principale">
+        <a href="menu.html">Menu</a>
+        <a href="eventi.html">Eventi</a>
+        <a href="storia.html">La nostra storia</a>
       </nav>
       <a
         class="nav-cta"
         href="https://www.google.com/maps/search/?api=1&query=Hendrix+Bar+Piazza+dei+Signori+38+Padova"
         target="_blank"
         rel="noopener"
-        >Vieni a trovarci <span class="arrow-icon arrow-up-right" aria-hidden="true">↗︎</span></a
+        >Vieni a trovarci</a
       >
     </header>
     <main>
-      <section class="page-hero menu-hero" id="top">
-        <div class="page-hero-bg"></div>
-        <div class="page-hero-content">
-          <span class="eyebrow light">DRINK · APERITIVO · HENDRIX</span>
-          <h1>Choose your<br /><em>mood.</em></h1>
-          <p>
-            Classici, signature e qualcosa da scoprire. Il tuo tavolo, il tuo
-            momento, il tuo drink.
-          </p>
-          <br />
+      <section class="menu-cover" id="top">
+        <div class="menu-cover-heading"><span>HENDRIX / DRINK LIST</span><span>PADOVA, IT</span></div>
+        <div class="menu-cover-grid">
+          <div class="menu-cover-copy"><h1>Drink.<br /><em>Enjoy.</em><br />Repeat.</h1><p>Il tuo prossimo giro comincia qui.</p></div>
+          <figure class="menu-cover-photo"><img src="img/menu-hero.jpg" alt="Preparazione di un cocktail al bancone" fetchpriority="high" /><figcaption>SHAKEN, STIRRED &amp; SERVED.</figcaption></figure>
         </div>
-        <div class="page-number">MENU</div>
+        <div class="menu-cover-bottom"><a class="button button-light" href="#signature">Sfoglia la carta</a><span>DAL PRIMO APERITIVO<br />ALL'ULTIMO “ANCORA UNO”.</span></div>
       </section>
       <section class="menu-intro section-pad reveal">
         <div class="section-index">IL MENU / SCEGLI IL TUO MOMENTO</div>
@@ -58,19 +65,19 @@
             famoso “ultimo giro” che ultimo non è mai.
           </p>
         </div>
-        <div class="category-nav">
+      </section>
+      <nav class="category-nav" aria-label="Categorie del menu">
           <a href="#signature">Signature</a><a href="#classici">Classici</a
           ><a href="#gin">Gin & Tonic</a><a href="#aperitivo">Aperitivo</a
           ><a href="#zero">Zero alcol</a>
-        </div>
-      </section>
+      </nav>
       <section class="menu-sheet section-pad" id="signature">
         <div class="menu-category reveal">
           <div class="menu-category-title">
+            <span class="menu-chapter">01 / THE HENDRIX EDIT</span><img class="menu-category-photo" src="img/cocktail-feature.jpg" alt="Drink e bottiglie al bancone" loading="lazy" />
             <h2>Signature<br /><em>Cocktails</em></h2>
             <p>
-              La parte più Hendrix del menu. Nomi, ingredienti e prezzi qui sono
-              esempi da sostituire con la carta reale.
+              La parte più Hendrix della carta. Un assaggio del nostro mood: proposte dimostrative, da confermare al bancone.
             </p>
           </div>
           <div class="menu-items">
@@ -108,6 +115,7 @@
       <section class="menu-sheet alt" id="classici">
         <div class="menu-category section-pad reveal">
           <div class="menu-category-title">
+            <span class="menu-chapter">02 / TIMELESS TASTE</span><img class="menu-category-photo" src="img/aperitivo.jpg" alt="Un cocktail pronto al bancone" loading="lazy" />
             <h2>I grandi<br /><em>classici.</em></h2>
             <p>Quelli che non hanno bisogno di presentazioni.</p>
           </div>
@@ -146,6 +154,7 @@
       <section class="menu-sheet section-pad" id="gin">
         <div class="menu-category reveal">
           <div class="menu-category-title">
+            <span class="menu-chapter">03 / BOTANICAL CLUB</span><img class="menu-category-photo" src="img/drink-feature.jpg" alt="Cocktail con ghiaccio" loading="lazy" />
             <h2>Gin<br /><em>& Tonic.</em></h2>
             <p>
               Dal più secco al più aromatico. Chiedici quello giusto per te.
@@ -179,6 +188,7 @@
       <section class="menu-sheet alt" id="aperitivo">
         <div class="menu-category section-pad reveal">
           <div class="menu-category-title">
+            <span class="menu-chapter">04 / GOLDEN HOUR</span><img class="menu-category-photo" src="img/event-aperitivo.jpg" alt="Atmosfera da aperitivo" loading="lazy" />
             <h2>L'ora<br /><em>dell'aperitivo.</em></h2>
           </div>
           <div class="menu-items">
@@ -209,6 +219,7 @@
       <section class="menu-sheet section-pad" id="zero">
         <div class="menu-category reveal">
           <div class="menu-category-title">
+            <span class="menu-chapter">05 / ALL THE MOOD</span><img class="menu-category-photo" src="img/menu-hero.jpg" alt="Dettagli e atmosfera del bar" loading="lazy" />
             <h2>Zero alcol.<br /><em>Zero noia.</em></h2>
           </div>
           <div class="menu-items">
@@ -237,7 +248,7 @@
         <span>NON SAI COSA SCEGLIERE?</span>
         <h2>Raccontaci cosa ti piace.<br /><em>Al drink pensiamo noi.</em></h2>
         <a href="index.html#contatti" class="button button-light"
-          >Vieni a trovarci <span class="arrow-icon arrow-up-right" aria-hidden="true">↗︎</span></a
+          >Vieni a trovarci</a
         >
       </section>
     </main>
